@@ -1,300 +1,127 @@
-# ResuLLMe - AI Resume Builder
+# ⚡ ResuLLMe — AI Resume Builder
 
-An AI-powered resume builder that creates ATS-optimized resumes using Google's Gemini API. The application takes job descriptions and personal details to generate tailored resumes with LaTeX formatting and PDF export capabilities.
+> Paste a job description. Get a tailored, ATS-optimized resume in seconds. Powered by Google Gemini + LaTeX.
 
-## 🚀 Features
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react) ![Gemini](https://img.shields.io/badge/Google-Gemini_API-4285F4?logo=google) ![LaTeX](https://img.shields.io/badge/LaTeX-PDF_Export-008080?logo=latex) ![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38bdf8?logo=tailwindcss)
 
-- **AI-Powered Content Generation**: Uses Google Gemini API to create ATS-optimized resume content
-- **Modern UI**: Clean, responsive interface built with React and Tailwind CSS
-- **LaTeX Integration**: Professional resume formatting with LaTeX templates
-- **PDF Export**: Generate and download high-quality PDF resumes
-- **Real-time Preview**: Live preview of generated resume content
-- **ATS Optimization**: Content optimized for Applicant Tracking Systems
+---
+
+## 💡 The Problem It Solves
+
+Generic resumes get filtered out by ATS systems before a human ever reads them. ResuLLMe analyzes the job description, extracts key requirements, and uses Gemini AI to rewrite your experience in a way that matches — then formats it into a professional LaTeX PDF.
+
+---
+
+## ✨ Features
+
+- 🤖 **AI Content Generation** — Gemini rewrites your experience to match the job description
+- 📄 **LaTeX PDF Export** — Professional formatting, not a Word template
+- 🎯 **ATS Optimization** — Keywords extracted and woven naturally into content
+- 👁️ **Live Preview** — See the resume update in real time
+- 🧩 **Jinja2 Templates** — Customizable LaTeX layout
+
+---
 
 ## 🛠️ Tech Stack
 
-### Backend
-- **Python** - Core backend language
-- **Streamlit** - Web framework for rapid development
-- **Google Gemini API** - AI content generation
-- **LaTeX** - Professional document formatting
-- **Jinja2** - Template engine
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, Vite, Tailwind CSS, Axios |
+| Backend | Python, Flask, Jinja2 |
+| AI | Google Gemini API (`gemini-pro`) |
+| PDF Engine | LaTeX (`pdflatex`) + Jinja2 templating |
 
-### Frontend
-- **React.js** - Frontend framework
-- **Vite** - Build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Axios** - HTTP client for API calls
+---
 
 ## 📁 Project Structure
 
 ```
 resullme-ai-resume-builder/
 ├── backend/
-│   ├── app.py                 # Main Streamlit application
-│   ├── gemini.py             # Gemini API integration
-│   ├── latex_engine.py       # LaTeX PDF generation
+│   ├── app.py              # Flask API server
+│   ├── gemini.py           # Gemini API integration & prompt engineering
+│   ├── latex_engine.py     # LaTeX compilation & PDF generation
 │   ├── templates/
-│   │   └── resume.tex.j2     # LaTeX resume template
-│   ├── requirements.txt      # Python dependencies
-│   └── .env                  # Environment variables
+│   │   └── resume.tex.j2   # Jinja2 LaTeX template
+│   └── requirements.txt
 ├── frontend/
-│   ├── src/
-│   │   ├── components/       # React components
-│   │   ├── pages/           # Page components
-│   │   ├── services/        # API services
-│   │   └── main.jsx         # Entry point
-│   ├── package.json         # Node dependencies
-│   └── vite.config.js       # Vite configuration
-└── README.md
+│   └── src/
+│       ├── components/
+│       │   ├── PersonalDetailsForm.jsx
+│       │   ├── JobDescriptionForm.jsx
+│       │   └── ResumePreview.jsx
+│       ├── pages/
+│       │   └── ResumeBuilder.jsx
+│       └── services/api.js
+└── start.bat
 ```
 
-## 🔧 Prerequisites
+---
 
-### System Requirements
-- **Python 3.8+**
-- **Node.js 16+**
-- **LaTeX Distribution** (for PDF generation)
-  - Windows: MiKTeX or TeX Live
-  - macOS: MacTeX
-  - Linux: TeX Live
+## ⚙️ Setup
 
-### API Requirements
-- **Google Gemini API Key** - Get from [Google AI Studio](https://makersuite.google.com/app/apikey)
+### Prerequisites
+- Python 3.8+, Node.js 16+
+- LaTeX distribution: [MiKTeX](https://miktex.org/) (Windows) / `texlive-full` (Linux) / [MacTeX](https://tug.org/mactex/) (macOS)
+- [Google Gemini API Key](https://makersuite.google.com/app/apikey) (free tier available)
 
-## 📦 Installation & Setup
-
-### 1. Clone the Repository
+### 1. Clone
 ```bash
-git clone <repository-url>
+git clone https://github.com/Nehagoswami21/resullme-ai-resume-builder.git
 cd resullme-ai-resume-builder
 ```
 
-### 2. Backend Setup
-
-#### Install Python Dependencies
+### 2. Backend
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-#### Configure Environment Variables
-1. Copy `.env` file and add your Gemini API key:
-```bash
-# backend/.env
-GEMINI_API_KEY=your_actual_gemini_api_key_here
+Create a `.env` file:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-#### Install LaTeX (Required for PDF generation)
-
-**Windows:**
 ```bash
-# Install MiKTeX from https://miktex.org/download
-# Or install TeX Live from https://tug.org/texlive/
+python app.py
 ```
 
-**macOS:**
-```bash
-# Install MacTeX
-brew install --cask mactex
-```
-
-**Linux (Ubuntu/Debian):**
-```bash
-sudo apt-get update
-sudo apt-get install texlive-full
-```
-
-### 3. Frontend Setup
-
-#### Install Node Dependencies
+### 3. Frontend
 ```bash
 cd frontend
 npm install
-```
-
-## 🚀 Running the Application
-
-### Start Backend Server
-```bash
-cd backend
-streamlit run app.py
-```
-The backend will be available at `http://localhost:8501`
-
-### Start Frontend Development Server
-```bash
-cd frontend
 npm run dev
 ```
-The frontend will be available at `http://localhost:3000`
 
-## 📖 Usage Guide
-
-### 1. Fill Personal Details
-- Enter your name, email, phone (required fields)
-- Add location, LinkedIn profile (optional)
-- Provide experience, education, skills, and projects information
-
-### 2. Add Job Description
-- Paste the complete job description in the text area
-- Ensure it includes key requirements and responsibilities
-
-### 3. Generate Resume
-- Click "🚀 Generate Resume" button
-- Wait for AI processing (usually 10-30 seconds)
-- Review the generated content in the preview panel
-
-### 4. Download PDF
-- Click "📥 Download PDF" to generate and download the resume
-- The PDF will be formatted using the LaTeX template
-
-## 🔧 Configuration
-
-### Backend Configuration
-- **Port**: Streamlit runs on port 8501 by default
-- **API Timeout**: Gemini API calls have a 30-second timeout
-- **LaTeX Engine**: Uses pdflatex for PDF compilation
-
-### Frontend Configuration
-- **Port**: Vite dev server runs on port 3000
-- **API Proxy**: Configured to proxy `/api` requests to backend
-- **Build Output**: Static files generated in `dist/` folder
-
-## 🎨 Customization
-
-### LaTeX Template
-Modify `backend/templates/resume.tex.j2` to customize:
-- Resume layout and styling
-- Section ordering
-- Font choices and colors
-- Spacing and margins
-
-### Frontend Styling
-Update Tailwind classes in React components to modify:
-- Color schemes
-- Layout responsiveness
-- Component styling
-- Typography
-
-### AI Prompts
-Edit the prompt in `backend/gemini.py` to adjust:
-- Content generation style
-- Section emphasis
-- Keyword optimization
-- Output format
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**1. Gemini API Errors**
-```
-Error: API key not found
-```
-- Ensure `.env` file contains valid `GEMINI_API_KEY`
-- Verify API key is active in Google AI Studio
-
-**2. LaTeX Compilation Errors**
-```
-Error: pdflatex command not found
-```
-- Install LaTeX distribution for your OS
-- Ensure `pdflatex` is in system PATH
-
-**3. Frontend API Connection**
-```
-Error: Network Error
-```
-- Ensure backend is running on port 8501
-- Check if CORS is properly configured
-
-**4. PDF Generation Issues**
-```
-Error: LaTeX compilation failed
-```
-- Check LaTeX installation
-- Verify template syntax in `resume.tex.j2`
-- Review LaTeX logs for specific errors
-
-### Development Tips
-
-**Backend Development:**
-```bash
-# Run with auto-reload
-streamlit run app.py --server.runOnSave true
-```
-
-**Frontend Development:**
-```bash
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## 📝 API Endpoints
-
-### Backend Endpoints (Streamlit)
-- `GET /` - Main application interface
-- `POST /generate-resume` - Generate resume content
-- `POST /generate-pdf` - Create PDF download
-
-## 🔒 Security Considerations
-
-- **API Keys**: Never commit API keys to version control
-- **Input Validation**: Sanitize user inputs before processing
-- **Rate Limiting**: Consider implementing rate limits for API calls
-- **CORS**: Configure appropriate CORS policies for production
-
-## 🚀 Deployment
-
-### Backend Deployment
-```bash
-# Using Streamlit Cloud
-streamlit run app.py --server.port $PORT
-
-# Using Docker
-docker build -t resullme-backend .
-docker run -p 8501:8501 resullme-backend
-```
-
-### Frontend Deployment
-```bash
-# Build for production
-npm run build
-
-# Deploy to Vercel, Netlify, or similar
-# Point build directory to 'dist/'
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- Google Gemini API for AI content generation
-- Streamlit for rapid backend development
-- React and Vite for modern frontend tooling
-- LaTeX community for document formatting standards
-
-## 📞 Support
-
-For support and questions:
-- Create an issue in the repository
-- Check the troubleshooting section above
-- Review the configuration options
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
 
 ---
 
-**Happy Resume Building! 🎉**
+## 🚀 How It Works
+
+```
+1. User fills personal details + pastes job description
+          ↓
+2. Gemini API analyzes JD and rewrites experience bullets
+          ↓
+3. Jinja2 injects content into LaTeX template
+          ↓
+4. pdflatex compiles → PDF returned to browser
+```
+
+---
+
+## 🔑 Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `GEMINI_API_KEY` | Google Gemini API key |
+
+---
+
+## 📄 License
+
+MIT
