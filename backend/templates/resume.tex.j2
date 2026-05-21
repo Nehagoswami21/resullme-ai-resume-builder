@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Remove page numbers
+\pagestyle{empty}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{blue!70!black}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% Subsection formatting
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\LARGE\bfseries {{ name }}}\\[4pt]
+    {{ email }} $\bullet$ {{ phone }}{% if location %} $\bullet$ {{ location }}{% endif %}
+    {% if linkedin %}\\[2pt] LinkedIn: \href{https://{{ linkedin }}}{{{ linkedin }}}{% endif %}
+\end{center}
+
+\vspace{8pt}
+
+% Professional Summary
+\section{Professional Summary}
+{{ summary }}
+
+% Skills
+\section{Technical Skills}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=0pt]
+{% for skill in skills %}
+    \item {{ skill }}
+{% endfor %}
+\end{itemize}
+
+% Experience
+\section{Professional Experience}
+{% for exp in experience %}
+\subsection{{{ exp.title }} -- {{ exp.company }}}
+\textit{{{ exp.duration }}}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+{% for desc in exp.description %}
+    \item {{ desc }}
+{% endfor %}
+\end{itemize}
+\vspace{4pt}
+{% endfor %}
+
+% Education
+\section{Education}
+{% for edu in education %}
+\subsection{{{ edu.degree }}}
+{{ edu.institution }} -- {{ edu.year }}
+\vspace{2pt}
+{% endfor %}
+
+% Projects
+\section{Projects}
+{% for project in projects %}
+\subsection{{{ project.name }}}
+{{ project.description }}\\
+\textbf{Technologies:} {{ project.technologies | join(', ') }}
+\vspace{4pt}
+{% endfor %}
+
+\end{document}
